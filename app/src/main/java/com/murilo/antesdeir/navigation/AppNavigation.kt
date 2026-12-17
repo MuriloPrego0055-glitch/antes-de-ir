@@ -1,6 +1,5 @@
 package com.murilo.antesdeir.navigation
 
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -11,10 +10,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.murilo.antesdeir.screens.HomeScreen
+import com.murilo.antesdeir.screens.AlarmesScreen
+import com.murilo.antesdeir.screens.NovoAlarmeScreen
 
 object Rotas {
     const val INICIO = "inicio"
     const val ALARMES = "alarmes"
+    const val NOVO_ALARME = "novo_alarme"
     const val CHECKLIST = "checklist"
     const val AGENDA = "agenda"
     const val ROTINA = "rotina"
@@ -48,9 +50,18 @@ fun AppNavigation() {
         }
 
         composable(Rotas.ALARMES) {
-            TelaTemporaria("Alarmes") {
-                navController.popBackStack()
-            }
+            AlarmesScreen(
+                onVoltar = {
+                    navController.popBackStack()
+                },
+                onNovoAlarme = {
+                    navController.navigate(Rotas.NOVO_ALARME)
+                }
+            )
+        }
+
+        composable(Rotas.NOVO_ALARME) {
+            NovoAlarmeScreen()
         }
 
         composable(Rotas.CHECKLIST) {
